@@ -58,6 +58,7 @@ class QingyanHomepageView extends ItemView {
     this.plugin = plugin;
     this.refreshTimer = null;
     this.hasRendered = false;
+    this.renderSeq = 0;
   }
 
   getViewType() {
@@ -77,20 +78,20 @@ class QingyanHomepageView extends ItemView {
   }
 
   async onClose() {
+    this.renderSeq += 1;
     if (this.refreshTimer) window.clearTimeout(this.refreshTimer);
   }
 
   scheduleRefresh() {
     if (this.refreshTimer) window.clearTimeout(this.refreshTimer);
-    this.refreshTimer = window.setTimeout(() => this.render(), 180);
+    this.refreshTimer = window.setTimeout(() => void this.render(), 180);
   }
 
   async render() {
+    const seq = ++this.renderSeq;
     const root = this.contentEl;
     const shouldResetScroll = !this.hasRendered;
-    this.hasRendered = true;
-    root.empty();
-    root.addClass("qy-dashboard");
+    const previousScrollTop = root.scrollTop;
 
     const markdownFiles = this.app.vault.getMarkdownFiles();
     const files = markdownFiles.filter(isKnowledgeFile);
@@ -100,7 +101,12 @@ class QingyanHomepageView extends ItemView {
     const draftFiles = markdownFiles
       .filter((file) => file.path.startsWith("Agent/草稿/") && file.basename !== "README")
       .sort((a, b) => b.stat.mtime - a.stat.mtime);
-    const draftSummaries = await Promise.all(draftFiles.map((file) => this.summarizeDraft(file)));
+    const [draftSummaries, projectTasks] = await Promise.all([
+      Promise.all(draftFiles.map((file) => this.summarizeDraft(file))),
+      this.collectProjectTasks(),
+    ]);
+    if (seq !== this.renderSeq) return;
+
     const recent = [...files]
       .sort((a, b) => b.stat.mtime - a.stat.mtime)
       .slice(0, 6);
@@ -108,8 +114,10 @@ class QingyanHomepageView extends ItemView {
       .filter((file) => file.path.startsWith("收件箱/"))
       .sort((a, b) => b.stat.mtime - a.stat.mtime)
       .slice(0, 5);
-    const projectTasks = await this.collectProjectTasks();
 
+    this.hasRendered = true;
+    root.empty();
+    root.addClass("qy-dashboard");
     this.renderHeader(root);
 
     const desk = root.createDiv({ cls: "qy-desk-grid" });
@@ -127,11 +135,11 @@ class QingyanHomepageView extends ItemView {
     footer.createSpan({ text: "·" });
     footer.createSpan({ text: "由人决定" });
 
-    if (shouldResetScroll) {
-      window.requestAnimationFrame(() => {
-        root.scrollTop = 0;
-      });
-    }
+    window.requestAnimationFrame(() => {
+      if (seq === this.renderSeq) {
+        root.scrollTop = shouldResetScroll ? 0 : previousScrollTop;
+      }
+    });
   }
 
   renderHeader(root) {
@@ -317,21 +325,22 @@ class QingyanHomepageView extends ItemView {
     const projects = this.app.vault.getMarkdownFiles()
       .filter((file) => file.path.startsWith("项目/"))
       .sort((a, b) => b.stat.mtime - a.stat.mtime);
-    const collected = [];
-    for (const file of projects) {
+    const perProject = await Promise.all(projects.map(async (file) => {
       const content = await this.app.vault.cachedRead(file);
+      const tasks = [];
       const matcher = /^\s*-\s*\[ \]\s+(.+)$/gm;
       let match;
       while ((match = matcher.exec(content)) !== null) {
-        collected.push({
+        tasks.push({
           file,
           text: cleanTaskText(match[1]),
           line: content.slice(0, match.index).split("\n").length - 1,
           ch: Math.max(0, match[0].indexOf(match[1])),
         });
       }
-    }
-    return collected;
+      return tasks;
+    }));
+    return perProject.flat();
   }
 }
 
@@ -352,7 +361,11 @@ class QingyanHomepagePlugin extends Plugin {
     });
 
     ["create", "delete", "modify", "rename"].forEach((eventName) => {
-      this.registerEvent(this.app.vault.on(eventName, () => this.refreshViews()));
+      this.registerEvent(this.app.vault.on(eventName, (file) => {
+        if (!file || !(file instanceof TFile) || file.extension === "md") {
+          this.refreshViews();
+        }
+      }));
     });
 
     this.app.workspace.onLayoutReady(() => {
