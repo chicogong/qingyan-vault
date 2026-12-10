@@ -81,8 +81,8 @@
 .qy-dashboard .qy-brand span {
   margin-top: 0.25rem;
   color: var(--qy-muted);
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 
@@ -167,8 +167,8 @@
   margin-top: 0.28rem;
   color: var(--qy-muted);
   font-family: var(--qy-mono);
-  font-size: 8px;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -177,7 +177,8 @@
   padding-bottom: 0.25rem;
   color: var(--qy-accent);
   font-family: var(--qy-mono);
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .qy-dashboard .qy-review-desk {
@@ -245,9 +246,9 @@
   flex-wrap: wrap;
   gap: 0.35rem 1.2rem;
   margin-top: 0.9rem;
-  color: var(--qy-faint);
+  color: var(--qy-muted);
   font-family: var(--qy-mono);
-  font-size: 8px;
+  font-size: 10.5px;
 }
 
 .qy-dashboard .qy-draft-actions {
@@ -295,19 +296,21 @@
 .qy-dashboard .qy-resume-row,
 .qy-dashboard .qy-evidence-row {
   display: grid;
-  width: 100%;
+  width: calc(100% + 1rem);
   min-width: 0;
   min-height: 52px;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.85rem;
   align-items: center;
-  padding: 0.85rem 0;
+  margin-inline: -0.5rem;
+  padding: 0.85rem 0.5rem;
   border: 0;
-  border-radius: 0;
+  border-radius: 6px;
   background: transparent;
   box-shadow: none;
   color: var(--qy-text);
   text-align: left;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .qy-dashboard .qy-resume-row + .qy-resume-row,
@@ -319,7 +322,7 @@
 .qy-dashboard .qy-resume-row:focus-visible,
 .qy-dashboard .qy-evidence-row:hover,
 .qy-dashboard .qy-evidence-row:focus-visible {
-  background: transparent;
+  background: color-mix(in srgb, var(--qy-accent) 5%, transparent);
   color: var(--qy-accent);
 }
 
@@ -339,7 +342,7 @@
 .qy-dashboard .qy-evidence-row strong {
   overflow: hidden;
   color: currentColor;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 620;
   line-height: 1.45;
   text-overflow: ellipsis;
@@ -349,20 +352,21 @@
 .qy-dashboard .qy-resume-row div > span:last-child,
 .qy-dashboard .qy-evidence-row div > span {
   overflow: hidden;
-  margin-top: 0.18rem;
+  margin-top: 0.2rem;
   color: var(--qy-muted);
   font-family: var(--qy-mono);
-  font-size: 8px;
+  font-size: 10.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .qy-dashboard .qy-resume-label {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.22rem;
   color: var(--qy-accent);
   font-family: var(--qy-mono);
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .qy-dashboard .qy-resume-row > .qy-dashboard-icon,
@@ -380,22 +384,23 @@
   width: 100%;
   min-height: 52px;
   margin-top: 1.4rem;
-  padding: 0 0 0 0.9rem;
+  padding: 0.5rem 0.65rem 0.5rem 0.9rem;
   border: 0;
-  border-left: 2px solid color-mix(in srgb, var(--qy-accent) 56%, transparent);
-  border-radius: 0;
+  border-left: 2px solid color-mix(in srgb, var(--qy-accent) 60%, transparent);
+  border-radius: 0 6px 6px 0;
   background: transparent;
   box-shadow: none;
   color: var(--qy-muted);
   font-family: var(--qy-sans);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.55;
   text-align: left;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .qy-dashboard .qy-boundary-note:hover,
 .qy-dashboard .qy-boundary-note:focus-visible {
-  background: transparent;
+  background: color-mix(in srgb, var(--qy-accent) 5%, transparent);
   color: var(--qy-text);
 }
 
@@ -404,11 +409,12 @@
 }
 
 .qy-dashboard .qy-boundary-label {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.22rem;
   color: var(--qy-accent);
   font-family: var(--qy-mono);
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .qy-dashboard .qy-knowledge-current {
@@ -450,14 +456,14 @@
 .qy-dashboard .qy-current-step strong {
   color: var(--qy-text);
   font-family: var(--qy-mono);
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 620;
   letter-spacing: 0.04em;
 }
 
 .qy-dashboard .qy-current-step span {
   color: var(--qy-muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .qy-dashboard .qy-dashboard-empty {
