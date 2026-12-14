@@ -1,12 +1,12 @@
 {
-  "accentColor": "#245f5b",
+  "accentColor": "#226056",
   "theme": "system",
   "cssTheme": "Border",
   "enabledCssSnippets": [
     "qingyan-vault"
   ],
-  "baseFontSize": 17,
-  "interfaceFontFamily": "Avenir Next, Hiragino Sans, PingFang SC, Segoe UI, Microsoft YaHei, sans-serif",
-  "textFontFamily": "Hiragino Sans, PingFang SC, Microsoft YaHei, sans-serif",
-  "monospaceFontFamily": "SFMono-Regular, Consolas, Liberation Mono, monospace"
+  "baseFontSize": 16,
+  "interfaceFontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, PingFang SC, Hiragino Sans GB, Segoe UI, sans-serif",
+  "textFontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, PingFang SC, Hiragino Sans GB, Segoe UI, sans-serif",
+  "monospaceFontFamily": "SFMono-Regular, SF Mono, Menlo, Consolas, monospace"
 }
